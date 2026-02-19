@@ -8,6 +8,6 @@ import com.proyecto.ticketify.model.Ticket;
 
 public interface TicketRepository extends JpaRepository<Ticket, Long>{
     
-    public List<Ticket> findByTeamId(Long teamId);
+    public List<Ticket> findAllByTeamId(Long teamId);
 
 }

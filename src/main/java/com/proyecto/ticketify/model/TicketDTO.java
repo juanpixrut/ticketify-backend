@@ -7,6 +7,10 @@ import tools.jackson.databind.ObjectMapper;
 
 public class TicketDTO {
 
+
+    //prueba
+    private Long TeamId;
+
     private String title;
     private String description;
     private String priority; // LOW | MEDIUM | HIGH
@@ -88,26 +92,31 @@ public class TicketDTO {
         }
     }
 
-    public static List<TicketDTO> ListFrom(List<Ticket> lista){
-        List<TicketDTO> listaDTOs = new ArrayList<>();
-        int index = 0;
+public static List<TicketDTO> listFrom(List<Ticket> lista) {
 
-        do{
+    List<TicketDTO> listaDTOs = new ArrayList<>();
 
-            TicketDTO ticketNuevo = new TicketDTO();
-              ticketNuevo.setTitle(lista.get(index).getTitle());
-              ticketNuevo.setDescription(lista.get(index).getDescription());
-              ticketNuevo.setPriority(lista.get(index).getPriority()); 
-              ticketNuevo.setCategory(lista.get(index).getCategory());
-              ticketNuevo.setDevice(lista.get(index).getDevice());
+    for (Ticket t : lista) {
+        TicketDTO ticketNuevo = new TicketDTO();
+        ticketNuevo.setTitle(t.getTitle());
+        ticketNuevo.setDescription(t.getDescription());
+        ticketNuevo.setPriority(t.getPriority());
+        ticketNuevo.setCategory(t.getCategory());
+        ticketNuevo.setDevice(t.getDevice());
 
-            listaDTOs.add(ticketNuevo);
-            index = index++;
-
-        }while(index >= lista.size());
-
-        return listaDTOs;
-
+        listaDTOs.add(ticketNuevo);
     }
+
+    return listaDTOs;
+}
+
+public void setTeamId(Long id){
+this.TeamId = id;
+}
+
+public Long getTeamId(){
+    return this.TeamId;
+}
+
 
 }

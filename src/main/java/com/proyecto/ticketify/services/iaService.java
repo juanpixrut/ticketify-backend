@@ -3,6 +3,7 @@ package com.proyecto.ticketify.services;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
+import com.proyecto.ticketify.model.TextRequest;
 import com.proyecto.ticketify.model.TicketDTO;
 import com.proyecto.ticketify.model.iaRequest;
 import com.proyecto.ticketify.model.iaResponse;
@@ -16,13 +17,18 @@ public class iaService {
     private String url = "https://generativelanguage.googleapis.com/v1beta/models/gemma-3-4b-it:generateContent?key="+ API_KEY;
     private WebClient client = WebClient.create();
 
-    public TicketDTO textToTicket(String userText) {
+    public TicketDTO textToTicket(TextRequest Textrequest) {
+
+        String userText = Textrequest.getText();
+        Long teamId = Textrequest.getTeamId(); //SIN USO AHORA.
 
         String prompt = buildPrompt(userText);
         iaRequest request = new iaRequest(prompt);
 
         iaResponse response = client.post().uri(url).bodyValue(request).retrieve().onStatus(status -> status.value() == 429, resp -> Mono.error(new IllegalStateException("IA_RATE_LIMIT"))).bodyToMono(iaResponse.class).block();
         TicketDTO ticket = TicketDTO.fromEntity(response);
+
+        ticket.setTeamId(teamId);
         return ticket;
 
     }
